@@ -1,0 +1,206 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff; 
+    color: #000; 
+}
+
+.navbar {
+    background-color: #592C2C; 
+    color: #fff; 
+}
+
+.navbar-brand {
+    font-size: 1.5rem; 
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+    margin-left: 20px;
+}
+
+
+.navbar-toggler-icon {
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #000; 
+}
+
+.btn-primary {
+    background-color: #82452B; 
+    border-color: #82452B;
+}
+
+.btn-primary:hover {
+    background-color: #6A3C29; 
+    border-color: #6A3C29; 
+}
+
+.add-product-btn {
+    background-color: #82452B;
+    border-color: #82452B;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-product-btn:hover {
+    background-color: #6A3C29;
+    border-color: #6A3C29;
+}
+
+.modal-header {
+    background-color: #82452B;
+    color: #fff;
+    border-bottom: none;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.product-container, .addcontainer {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+    width: calc(25% - 20px); /* 2 containers in a row */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 400px; /* Fixed height */
+    background-color: #E6BB9D;
+    position: relative;
+    cursor: pointer;
+    transition: width 0.5s;
+}
+
+.product-container.expanded {
+    width: 555px; /* Expanded width to accommodate two columns */
+    flex-direction: row; /* Arrange children in a row */
+    height: 400px; /* Adjust height automatically */
+}
+
+.product-image {
+    width: 50%; /* Image takes half of the container width */
+}
+
+.product-details {
+    width: 50%; /* Details takes half of the container width */
+    padding: 0 20px; /* Add padding to details */
+    
+}
+
+.product-container img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 20px;
+}
+
+.product-container h3 {
+    margin: 20px 0;
+    font-size: 1.5rem;
+}
+
+.product-container p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.product-details {
+    display: none;
+}
+
+.product-container.expanded .product-details {
+    display: block;
+}
+
+.product-container-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 10px;
+    margin-top: 100px; 
+    margin-bottom: 50px;
+}
+.profile-picture-container {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ffffff; /* Adjust border color and thickness as needed */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* Add shadow effect */
+    margin-right: 20px; /* Center the container horizontally */
+}
+
+.profile-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.navbar-nav .nav-item:last-child {
+    margin-left: auto;
+    margin-right: 20px; /* Adjust as needed */
+}
+.navbar-nav .nav-item:last-child .d-flex {
+    align-items: center;
+}
+.cart-image {
+    margin: 0 auto;
+    margin-right: 20px;
+}
+
+.navbar-nav .nav-link {
+    color: #fff;
+    margin-right: 20px; /* Add right margin to create spacing */
+}
+.navbar-nav .nav-item.form-search {
+    margin-right: 20px; /* Add right margin to create spacing */
+}
+
+
+/* CSS */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+}
+
+.show {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}

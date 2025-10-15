@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PetFinder</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #82452B;
+            color: #fff;
+        }
+
+        .left-section {
+            position: relative;
+            text-align: center;
+            padding: 30px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Hide any overflow */
+        }
+
+        .left-section img {
+            max-width: 70%;
+            height: auto;
+            z-index: 1;
+        }
+
+        .half-circle {
+            position: absolute;
+            width: 100%;
+            height: 100opx;
+            background-color: #542D32;
+            border-radius: 0 50% 50% 0;
+            top: -25%;
+            bottom: -25%;
+            left: 0;
+            z-index: -1;
+        }
+
+        .right-section {
+            padding: 50px;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .right-section h1 {
+            margin-top: 0;
+            font-size: 3.4rem;
+            font-weight: bold;
+            color: #E1C5B1;
+        }
+
+        .right-section p {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .custom-button {
+            padding: 12px 30px;
+            background-color: #592c2c;
+            color: #E6BB9D;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .custom-button:hover {
+            background-color: #E6BB9D;
+        }
+
+        .custom-button i {
+            transition: transform 0.3s ease;
+        }
+
+        .custom-button:hover i {
+            transform: translateX(5px);
+        }
+
+        .login-container {
+            padding: 50px;
+            text-align: center;
+            background-color: #E6BB9D; /* Add white background */
+            width: 500px; /* Set a fixed width */
+            height: auto; /* Set height to auto */
+            position: absolute; /* Position absolutely to center it */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Center the container */
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Add a box shadow */
+            border-radius: 10px; /* Add border radius */
+            transition: opacity 0.5s ease; /* Add transition */
+            display: none; /* Initially hide the container */
+            opacity: 0; /* Initially set opacity to 0 */
+        }
+
+        .login-container.fade-in {
+            display: block; /* Display the container */
+            opacity: 1; /* Set opacity to 1 */
+        }
+
+        .login-container h2 {
+            margin-top: 0;
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #592C2C;
+            text-shadow: 0 10px 10px #82452B;
+        }
+
+        .login-container form {
+            margin-top: 30px;
+            overflow-y: auto; /* Enable vertical scrolling */
+            max-height: 400px; /* Set maximum height to enable scrolling */
+        }
+
+        .login-container .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-container .form-control {
+            background-color: #f2f2f2;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: #333;
+            font-size: 1.1rem;
+            width: 80%; /* Set width to 80% */
+            margin: auto; /* Center the input */
+        }
+
+        .login-container label {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #82452B; 
+        }
+
+        .login-container .btn {
+            padding: 12px 30px;
+            background-color: #592c2c;
+            color: #E6BB9D;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            margin: 5px 5px; /* Adjust margin to 10px top and bottom, 5px left and right */
+        }
+
+        .login-container .btn:hover {
+            background-color: #82452B;
+            color: white;
+        }
+
+        .login-container button{
+            font-weight: bold;
+            color: #542D32;
+        }
+
+        .register-button {
+            padding: 5px 15px;
+            background-color: #E6BB9D;
+            color: #542D32;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            margin: 10px; 
+        }
+
+        .register-button:hover {
+            background-color: #82452B;
+            color: white;
+            text-decoration: none;
+        }
+
+        .login-container p{
+            color: #542D32;
+        }
+
+
+
+
+        
+        .left-section.moving {
+    position: absolute;
+    left: 0;
+    transform: translate(100%, 0);
+    transition: all 1s ease;
+    height: 100vh;
+    overflow: hidden; /* Hide overflow during transition */
+}
+.right-section.moving {
+    position: absolute;
+    left: 0;
+    transform: translate(0, 0);
+    transition: all 1s ease;
+    height: 100vh;
+    overflow: hidden; /* Hide overflow during transition */
+}
+
+.register-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-60%, 0);
+    background-color: #E6BB9D;
+    padding: 50px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    width: 500px;
+    bottom: 0;
+    display: none; /* Initially hide the registration form */
+}
+
+.register-container.fade-in {
+    display: block;
+    opacity: 1;
+}
+
+        
+
+    </style>
+</head> 
+<body> 
+    <div class="container-fluid"> 
+        <div class="row"> 
+            <div class="col-md-7 left-section"> 
+                <img src="images/PETPRO-Recovered.png" alt="Logo"> 
+                <div class="half-circle"></div> 
+            </div> 
+            <div class="col-md-5 right-section d-flex align-items-center justify-content-center flex-column"> 
+                <header> 
+                    <h1>Find the Best for Your Pet!</h1> 
+                </header> 
+                <main> 
+                    <p>Now, you can find the best Pet and at the same time those things and foods that can make your pet happy.</p> 
+                </main> 
+                <footer> 
+                    <a href="#" class="btn custom-button" id="get-started-btn">Get Started</a> 
+                </footer>
+            </div> 
+        </div> 
+    </div> 
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script> 
+    <script>
+    document.getElementById('get-started-btn').addEventListener('click', function(event) {
+    event.preventDefault();
+
+    // Fade out the right section content
+    document.querySelector('.right-section').style.opacity = 0;
+
+    setTimeout(function() {
+        // Update the right section content
+        document.querySelector('.right-section').innerHTML = `
+            <div class="login-container">
+                <h2>Log In</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn custom-button">Log In</button>
+                </form>
+                <p>Don't have an account? <a href="#" class="register-button" id="register">Register</a></p>
+            </div>
+        `;
+
+        // Fade in the new right section content
+        document.querySelector('.right-section').style.opacity = 1;
+
+        // Fade in the login container after a delay
+        setTimeout(function() {
+            document.querySelector('.login-container').classList.add('fade-in');
+        }, 500);
+
+        document.getElementById('register').addEventListener('click', function(event) {
+    event.preventDefault();
+
+    // Fade out the login container
+    document.querySelector('.login-container').style.opacity = 0;
+
+
+    setTimeout(function() {
+        // Add the moving class to the left-section
+        document.querySelector('.left-section').classList.add('moving');
+        document.querySelector('.right-section').classList.add('moving');
+
+        setTimeout(function() {
+            // Remove the left and transform properties of the left section
+            document.querySelector('.left-section').style.left = '';
+            document.querySelector('.right-section').style.left = '';
+            document.querySelector('.left-section').style.transform = '';
+            document.querySelector('.right-section').style.transform = '';
+
+            // Move the left section to the right section
+            document.querySelector('.left-section').style.transition = 'all 1s ease';
+            document.querySelector('.right-section').style.transition = 'all 1s ease';
+            document.querySelector('.left-section').style.left = '50%';
+            document.querySelector('.right-section').style.left = '-35%';
+            document.querySelector('.left-section').style.transform = 'translate(0, 0)';
+            document.querySelector('.right-section').style.transform = 'translate(100%, -50%)';
+
+
+            document.querySelector('.right-section').innerHTML = `
+            <div class="register-container">
+                    <h2>Register</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="middleName">Middle Name</label>
+                            <input type="text" class="form-control" id="middleName" placeholder="Enter middle name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                        </div>
+                        <div class="form-group">
+                            <label for="suffix">Suffix</label>
+                            <input type="text" class="form-control" id="suffix" placeholder="Enter suffix">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" class="form-control" id="age" placeholder="Enter age">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select class="form-control" id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number</label>
+                            <input type="tel" class="form-control" id="contactNumber" placeholder="Enter contact number">
+                        </div>
+                        <div class="form-group">
+                            <label for="street">Street</label>
+                            <input type="text" class="form-control" id="street" placeholder="Enter street">
+                        </div>
+                        <div class="form-group">
+                            <label for="baranggay">Baranggay</label>
+                            <input type="text" class="form-control" id="baranggay" placeholder="Enter baranggay">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" class="form-control" id="city" placeholder="Enter city">
+                        </div>
+                        <div class="form-group">
+                            <label for="province">Province</label>
+                            <input type="text" class="form-control" id="province" placeholder="Enter province">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthday">Birthday</label>
+                            <input type="date" class="form-control" id="birthday">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password">
+                        </div>
+                        <button type="submit" class="btn custom-button">Register</button>
+                    </form>
+                </div>
+        `;
+
+        // Fade in the new right section content
+
+        // Fade in the login container after a delay
+        setTimeout(function() {
+    document.querySelector('.register-container').classList.add('fade-in');
+}, 500);
+            
+            
+        }, 50);
+    }, 500);
+    
+});
+
+    }, 500);
+});
+    </script>
+</body> 
+</html>

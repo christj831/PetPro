@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PetFinder</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* Style for select dropdown */
+.form-select {
+        width: 100%;
+        background-color: #ffffff;
+        border-color: #C78C5B;
+        border-radius: 30px;
+        padding: 10px 20px;
+        color: dimgray; /* Default color for unselected options */
+        font-size: 1.1rem;
+    }
+
+    /* Change color of selected option */
+    .form-select.selected {
+        color: #542D32 !important; /* Change color of selected option */
+    }
+    .form-select option {
+        color: #542D32 }
+
+
+</style>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-7 left-section">
+            <img src="images/PETPRO-Recovered.png" alt="Logo">
+            <div class="half-circle"></div>
+        </div>
+
+        <div class="col-md-5 right-section d-flex align-items-center justify-content-center flex-column">
+            <div class="getstart-container">
+                <h1>Find the Best for Your Pet!</h1>
+                <p>Now, you can find the best Pet and at the same time those things and foods that can make your pet happy.</p>
+                <a href="#" class="btn custom-button" id="get-started-btn">Get Started</a>
+            </div>
+            <div class="login-container fade-out">
+                <h2>Log In</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" placeholder="Password" required>
+                            <div class="input-group-append">
+                                <button class="btn" type="button" id="togglePassword">
+                                    <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn custom-button">Log In</button>
+                </form>
+                <p>Don't have an account? <a href="#" class="register-button" id="register">Register</a></p>
+            </div>
+
+
+
+
+
+            <div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="registerModalLabel">Create an Account</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+
+                                <form>
+                                    <div class="form-group text-center">
+                                        <label class="register-label" for="profilePicture">Profile Picture</label>
+                                        <div class="profile-picture-container">
+                                            <img id="profilePicturePreview" class="profile-picture-preview" src="default-image.jpg" alt="Profile Picture Preview">
+                                            <input type="file" class="form-control-file" id="profilePicture" accept="image/*" onchange="previewProfilePicture(event)">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="firstName">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" placeholder="Enter first name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="middleName">Middle Name</label>
+                                        <input type="text" class="form-control" id="middleName" placeholder="Enter middle name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="lastName">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" placeholder="Enter last name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="suffix">Suffix</label>
+                                        <input type="text" class="form-control" id="suffix" placeholder="Enter suffix">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="age">Age</label>
+                                        <input type="number" class="form-control" id="age" placeholder="Enter age" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label">Gender</label>
+                                        <select class="form-select" id="gender" name="gender" required>
+                                            <option value="" disabled selected hidden>Select Gender</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Male">Male</option>
+                                            <option value="LGBTQIA+">LGBTQIA+</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="email">Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="Enter Email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="contactNumber">Contact Number</label>
+                                        <input type="tel" class="form-control" id="contactNumber" placeholder="Enter Contact Number" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="street">Street</label>
+                                        <input type="text" class="form-control" id="street" placeholder="Enter Street">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="baranggay">Baranggay</label>
+                                        <input type="text" class="form-control" id="baranggay" placeholder="Enter Baranggay" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="city">City</label>
+                                        <input type="text" class="form-control" id="city" placeholder="Enter City" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="province">Province</label>
+                                        <input type="text" class="form-control" id="province" placeholder="Enter Province" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="birthday">Birthday</label>
+                                        <input type="date" class="form-control" id="birthday" placeholder="DD-MM-YYYY">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="password">Password</label>
+                                        <input type="password" class="form-control" id="password" placeholder="Enter Password" required>
+                                        
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="register-label" for="confirmPassword">Confirm Password</label>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Register</button>
+                                </form>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="script.js"></script>
+<script>
+
+    document.getElementById('get-started-btn').addEventListener('click', function() {
+        var getstartContainer = document.querySelector('.getstart-container');
+        var loginContainer = document.querySelector('.login-container');
+
+        // Fade out the getstart-container
+        getstartContainer.classList.add('fade-out');
+
+        // Fade in the login-container
+        getstartContainer.style.display = 'none';
+        loginContainer.classList.remove('fade-out');
+        loginContainer.classList.add('fade-in');
+    });
+
+    document.getElementById('register').addEventListener('click', function() {
+        $('#registerModal').modal('show');
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+            var genderSelect = document.getElementById('gender');
+            
+            genderSelect.addEventListener('change', function() {
+                if (genderSelect.value === '') {
+                    genderSelect.classList.remove('selected');
+                } else {
+                    genderSelect.classList.add('selected');
+                }
+            });
+        });
+
+    document.getElementById('togglePassword').addEventListener('click', function() {
+    var passwordInput = document.getElementById('password');
+    var passwordIcon = this.querySelector('i');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        passwordIcon.classList.remove('fa-eye-slash');
+        passwordIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        passwordIcon.classList.remove('fa-eye');
+        passwordIcon.classList.add('fa-eye-slash');
+    }
+});
+
+function previewProfilePicture(event) {
+    var profilePicturePreview = document.getElementById('profilePicturePreview');
+    var file = event.target.files[0];
+    var reader = new FileReader();
+
+    reader.onload = function(event) {
+        profilePicturePreview.src = event.target.result;
+    }
+
+    reader.readAsDataURL(file);
+}
+
+
+
+</script>
+</body>
+</html>
